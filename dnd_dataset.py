@@ -70,6 +70,8 @@ class DNDPairedDataset(Dataset):
             noisy, clean = torch.rot90(noisy, turns, (-2, -1)), torch.rot90(clean, turns, (-2, -1))
         else:
             h, w = noisy.shape[-2:]
-            h, w = h - h % 16, w - w % 16
-            noisy, clean = noisy[:, :h, :w], clean[:, :h, :w]
+            crop_h, crop_w = h - h % 16, w - w % 16
+            top, left = (h - crop_h) // 2, (w - crop_w) // 2
+            noisy = noisy[:, top:top + crop_h, left:left + crop_w]
+            clean = clean[:, top:top + crop_h, left:left + crop_w]
         return noisy, clean
